@@ -4,14 +4,14 @@
 // permet quand même d'établir l'appel et de voir l'autre participant.
 async function obtenirFluxLocal(zoneMessage) {
     try {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('getUserMedia indisponible');
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('getUserMedia unavailable');
         return { flux: await navigator.mediaDevices.getUserMedia({ video: true, audio: true }), reel: true };
     } catch (e) {
-        console.warn('Caméra indisponible :', e);
+        console.warn('Camera unavailable:', e);
         const raison = e && e.name === 'NotAllowedError'
-            ? "Accès à la caméra et au micro refusé."
-            : "Aucune caméra ou micro utilisable (absent, déjà utilisé ou page non sécurisée).";
-        afficherMessageVisio(zoneMessage, raison + " La visio continue sans votre image : vous verrez l'autre participant s'il a une caméra.", 'warning');
+            ? "Camera and microphone access denied."
+            : "No usable camera or microphone (missing, already in use or insecure page).";
+        afficherMessageVisio(zoneMessage, raison + " The call continues without your video: you will see the other participant if they have a camera.", 'warning');
         return { flux: fluxDeRemplacement(), reel: false };
     }
 }
@@ -27,7 +27,7 @@ function fluxDeRemplacement() {
         ctx.fillStyle = '#bbb';
         ctx.font = '18px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('Caméra indisponible', canvas.width / 2, canvas.height / 2);
+        ctx.fillText('Camera unavailable', canvas.width / 2, canvas.height / 2);
     };
     dessiner();
     // Redessin régulier : certains navigateurs n'émettent pas d'image tant que le canvas ne change pas
@@ -37,14 +37,14 @@ function fluxDeRemplacement() {
 
 function messageErreurPeer(err) {
     switch (err && err.type) {
-        case 'peer-unavailable': return "L'autre participant n'est pas encore dans la salle. Réessayez quand il a ouvert la consultation.";
-        case 'unavailable-id': return "Cette consultation est déjà ouverte dans un autre onglet (ou vient d'être quittée). Nouvel essai dans quelques secondes...";
-        case 'browser-incompatible': return "Ce navigateur ne gère pas la visio (WebRTC).";
+        case 'peer-unavailable': return "The other participant is not in the room yet. Try again once they have opened the consultation.";
+        case 'unavailable-id': return "This consultation is already open in another tab (or was just left). Retrying in a few seconds...";
+        case 'browser-incompatible': return "This browser does not support video calls (WebRTC).";
         case 'network':
         case 'server-error':
         case 'socket-error':
-        case 'socket-closed': return "Serveur de visio PeerJS injoignable : vérifiez votre connexion. Le chat et la facture fonctionnent quand même.";
-        default: return "Erreur de visio : " + ((err && err.message) || 'inconnue') + '.';
+        case 'socket-closed': return "PeerJS video server unreachable: check your connection. Chat and invoice still work.";
+        default: return "Video error: " + ((err && err.message) || 'inconnue') + '.';
     }
 }
 

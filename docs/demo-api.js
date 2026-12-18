@@ -6,8 +6,8 @@
 (function () {
     'use strict';
 
-    const CLE_DONNEES = 'santeconnect-demo:donnees';
-    const CLE_SESSION = 'santeconnect-demo:utilisateur';
+    const CLE_DONNEES = 'santeconnect-demo-en:donnees';
+    const CLE_SESSION = 'santeconnect-demo-en:utilisateur';
     const VERSION = 1;
     const TAILLE_MAX = 5 * 1024 * 1024;
     // Au-delà, le fichier est accepté mais son contenu n'est pas conservé (localStorage limité à ~5 Mo)
@@ -67,9 +67,9 @@
             version: VERSION,
             sequences: { utilisateurs: 3, creneaux: 7, rendez_vous: 1, messages: 0, documents: 1 },
             utilisateurs: [
-                { id: 1, prenom: 'Claire', nom: 'Martin', email: 'medecin.demo@exemple.com', hash: HASH_MEDECIN, role: 'medecin', specialite: 'Généraliste' },
+                { id: 1, prenom: 'Claire', nom: 'Martin', email: 'medecin.demo@exemple.com', hash: HASH_MEDECIN, role: 'medecin', specialite: 'General practitioner' },
                 { id: 2, prenom: 'Lucas', nom: 'Bernard', email: 'patient.demo@exemple.com', hash: HASH_PATIENT, role: 'patient', specialite: null },
-                { id: 3, prenom: 'Sophie', nom: 'Rousseau', email: 'dermato.demo@exemple.com', hash: HASH_MEDECIN, role: 'medecin', specialite: 'Dermatologue' }
+                { id: 3, prenom: 'Sophie', nom: 'Rousseau', email: 'dermato.demo@exemple.com', hash: HASH_MEDECIN, role: 'medecin', specialite: 'Dermatologist' }
             ],
             creneaux: [
                 { id: 1, id_medecin: 1, date_heure: dansJours(1, 9, 0), disponible: true },
@@ -81,13 +81,13 @@
                 { id: 7, id_medecin: 1, date_heure: rdvPasse, disponible: false }
             ],
             rendez_vous: [
-                { id: 1, id_patient: 2, id_medecin: 1, id_creneau: 7, date_rdv: rdvPasse, motif: 'Toux persistante depuis une semaine',
-                  statut: 'Terminé', montant: 25, statut_paiement: 1, cle_visio: cleAleatoire() }
+                { id: 1, id_patient: 2, id_medecin: 1, id_creneau: 7, date_rdv: rdvPasse, motif: 'Persistent cough for a week',
+                  statut: 'Ended', montant: 25, statut_paiement: 1, cle_visio: cleAleatoire() }
             ],
             messages: [],
             documents: [
-                { id: 1, id_patient: 2, id_medecin: 1, id_rdv: 1, depose_par: 'medecin', type_doc: 'Ordonnance',
-                  contenu: 'Sirop antitussif : 1 cuillère à soupe 3 fois par jour pendant 5 jours.\nRepos et hydratation.',
+                { id: 1, id_patient: 2, id_medecin: 1, id_rdv: 1, depose_par: 'medecin', type_doc: 'Prescription',
+                  contenu: 'Cough syrup: 1 tablespoon 3 times a day for 5 days.\nRest and hydration.',
                   nom_original: null, a_fichier: false, donnees: null, date_creation: rdvPasse }
             ]
         };
@@ -211,11 +211,11 @@
             if (!creneau || !creneau.disponible || new Date(creneau.date_heure).getTime() <= Date.now()) {
                 throw new ErreurHttp(409, 'creneau_indisponible');
             }
-            const motif = String(f.get('motif') || '').trim().slice(0, 500) || 'Non précisé';
+            const motif = String(f.get('motif') || '').trim().slice(0, 500) || 'Not specified';
             creneau.disponible = false;
             // cle_visio : partie aléatoire des identifiants PeerJS, partagée par les deux onglets via le localStorage
             const rdv = { id: nouvelId(d, 'rendez_vous'), id_patient: u.id, id_medecin: creneau.id_medecin, id_creneau: creneau.id,
-                          date_rdv: creneau.date_heure, motif, statut: 'En attente', montant: 0, statut_paiement: 0, cle_visio: cleAleatoire() };
+                          date_rdv: creneau.date_heure, motif, statut: 'Pending', montant: 0, statut_paiement: 0, cle_visio: cleAleatoire() };
             d.rendez_vous.push(rdv);
             return { ok: true, id: rdv.id };
         },
@@ -233,7 +233,7 @@
 
         'get_all_rdv.php': (d) => {
             const u = exigerConnexion(d, 'medecin');
-            return d.rendez_vous.filter(r => r.id_medecin === u.id && r.statut !== 'Terminé')
+            return d.rendez_vous.filter(r => r.id_medecin === u.id && r.statut !== 'Ended')
                 .sort((a, b) => a.date_rdv.localeCompare(b.date_rdv))
                 .map(r => {
                     const p = utilisateur(d, r.id_patient);
@@ -244,7 +244,7 @@
 
         'confirm_rdv.php': (d, q, f) => {
             const rdv = exigerRdv(d, f.get('id'), exigerConnexion(d, 'medecin'));
-            if (rdv.statut === 'En attente') rdv.statut = 'Confirmé';
+            if (rdv.statut === 'Pending') rdv.statut = 'Confirmed';
             return { ok: true };
         },
 
@@ -289,7 +289,7 @@
         'effacer_messages.php': (d, q, f) => {
             const rdv = exigerRdv(d, f.get('id'), exigerConnexion(d, 'medecin'));
             d.messages = d.messages.filter(m => m.id_consultation !== rdv.id);
-            rdv.statut = 'Terminé';
+            rdv.statut = 'Ended';
             return { ok: true };
         },
 
@@ -311,23 +311,23 @@
         // Formulaire de paiement simulé (aucune donnée bancaire)
         'valider_paiement.php': (d, q, f) => {
             const rdv = exigerRdv(d, f.get('id'), exigerConnexion(d, 'patient'));
-            if (rdv.montant <= 0) return redirection('paiement.html', 'Aucune facture à régler pour cette consultation.');
+            if (rdv.montant <= 0) return redirection('paiement.html', 'No invoice to pay for this consultation.');
             rdv.statut_paiement = 1;
-            return redirection(rdv.statut === 'Terminé' ? 'paiement.html?paiement=success' : 'consultation.html?id=' + rdv.id + '&paiement=success');
+            return redirection(rdv.statut === 'Ended' ? 'paiement.html?paiement=success' : 'consultation.html?id=' + rdv.id + '&paiement=success');
         },
 
-        // Ordonnance : enregistrée pour le patient, et l'e-mail est renvoyé pour être affiché en aperçu
+        // Prescription : enregistrée pour le patient, et l'e-mail est renvoyé pour être affiché en aperçu
         'sauvegarder_doc.php': (d, q, f) => {
             const u = exigerConnexion(d, 'medecin');
             const rdv = exigerRdv(d, f.get('id_rdv'), u);
             const contenu = String(f.get('contenu') || '').trim();
             if (!contenu) throw new ErreurHttp(400, 'contenu_vide');
             d.documents.push({ id: nouvelId(d, 'documents'), id_patient: rdv.id_patient, id_medecin: u.id, id_rdv: rdv.id,
-                               depose_par: 'medecin', type_doc: 'Ordonnance', contenu: contenu.slice(0, 5000),
+                               depose_par: 'medecin', type_doc: 'Prescription', contenu: contenu.slice(0, 5000),
                                nom_original: null, a_fichier: false, donnees: null, date_creation: new Date().toISOString() });
             const p = utilisateur(d, rdv.id_patient);
             return { ok: true, patient: p.prenom + ' ' + p.nom, mail_envoye: false,
-                     apercu_mail: { a: p.email, objet: 'Nouvelle ordonnance - ' + nomDocteur(u), medecin: nomDocteur(u), contenu } };
+                     apercu_mail: { a: p.email, objet: 'New prescription - ' + nomDocteur(u), medecin: nomDocteur(u), contenu } };
         },
 
         'upload_doc.php': (d, q, f, p) => {
@@ -339,7 +339,7 @@
             if (!['pdf', 'jpg', 'jpeg', 'png'].includes(extension) || !['application/pdf', 'image/jpeg', 'image/png'].includes(fichier.type)) {
                 throw new ErreurHttp(400, 'type_non_autorise');
             }
-            const typeDoc = ['Ordonnance', 'Bilan Sanguin', 'Autre fichier'].includes(f.get('type')) ? f.get('type') : 'Autre fichier';
+            const typeDoc = ['Prescription', 'Blood Test', 'Other file'].includes(f.get('type')) ? f.get('type') : 'Other file';
             let idRdv = null;
             let idMedecin = null;
             if (f.get('id_rdv')) {
@@ -391,12 +391,12 @@
         const email = String(f.get('email') || '').trim().toLowerCase();
         const user = d.utilisateurs.find(u => u.email.toLowerCase() === email);
         if (!user || user.hash !== p.hash) {
-            return redirection(pageLogin, 'Email ou mot de passe incorrect.');
+            return redirection(pageLogin, 'Incorrect email or password.');
         }
         if (user.role !== role) {
             return redirection(pageLogin, role === 'medecin'
-                ? 'Accès refusé : vous n\'avez pas les droits de médecin.'
-                : 'Accès refusé : cet espace est réservé aux patients.');
+                ? 'Access denied: you do not have doctor rights.'
+                : 'Access denied: this area is for patients only.');
         }
         connecter(user);
         return redirection(pageAccueil);
@@ -409,17 +409,17 @@
         const email = String(f.get('email') || '').trim();
         const mdp = String(f.get('password') || '');
         if (!prenom || !nom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            return redirection(pageRetour, 'Merci de remplir correctement tous les champs.');
+            return redirection(pageRetour, 'Please fill in all fields correctly.');
         }
-        if (mdp.length < 8) return redirection(pageRetour, 'Le mot de passe doit contenir au moins 8 caractères.');
+        if (mdp.length < 8) return redirection(pageRetour, 'The password must be at least 8 characters long.');
         if (d.utilisateurs.some(u => u.email.toLowerCase() === email.toLowerCase())) {
-            return redirection(pageRetour, 'Cet email est déjà utilisé.');
+            return redirection(pageRetour, 'This email is already in use.');
         }
         const user = { id: nouvelId(d, 'utilisateurs'), prenom, nom, email, hash: p.hash, role,
-                       specialite: role === 'medecin' ? (String(f.get('specialite') || '').trim() || 'Généraliste') : null };
+                       specialite: role === 'medecin' ? (String(f.get('specialite') || '').trim() || 'General practitioner') : null };
         d.utilisateurs.push(user);
         connecter(user);
-        return redirection(pageAccueil, 'Compte créé ! Mode démo : la vérification par e-mail est ignorée, vous êtes connecté.');
+        return redirection(pageAccueil, 'Account created! Demo mode: e-mail verification is skipped, you are logged in.');
     }
 
     // --- REMPLACEMENT DE fetch ---
@@ -484,8 +484,8 @@
             if (script.nom === 'telecharger_doc.php') {
                 if (reponse.erreur) {
                     alert(reponse.erreur === 'fichier_non_conserve'
-                        ? 'Mode démo : ce fichier dépassait 1 Mo, seul son nom a été conservé.'
-                        : 'Document introuvable.');
+                        ? 'Demo mode: this file was over 1 MB, only its name was kept.'
+                        : 'Document not found.');
                     return;
                 }
                 const a = document.createElement('a');
@@ -512,7 +512,7 @@
 
     // --- BANDEAU ET RÉINITIALISATION ---
     function reinitialiser() {
-        if (!confirm('Réinitialiser la démo ? Toutes les données fictives de ce navigateur seront effacées.')) return;
+        if (!confirm('Reset the demo? All fictitious data in this browser will be deleted.')) return;
         Object.keys(localStorage).filter(k => k.startsWith('santeconnect-demo:')).forEach(k => localStorage.removeItem(k));
         sessionStorage.removeItem(CLE_SESSION);
         location.href = 'index.html';
@@ -525,14 +525,14 @@
         bandeau.style.cssText = 'background:#fff3cd;color:#664d03;border-bottom:1px solid #ffe69c;padding:6px 16px;font-size:0.85rem;'
             + 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1060;font-family:system-ui,sans-serif;';
         const texte = document.createElement('strong');
-        texte.textContent = 'Mode démo – données fictives, aucun serveur, rien n\'est envoyé';
+        texte.textContent = 'Demo mode – fictitious data, no server, nothing is sent';
         const accueil = document.createElement('a');
         accueil.href = 'index.html';
-        accueil.textContent = 'Accueil de la démo';
+        accueil.textContent = 'Demo home';
         accueil.style.cssText = 'color:#664d03;';
         const bouton = document.createElement('button');
         bouton.type = 'button';
-        bouton.textContent = 'Réinitialiser la démo';
+        bouton.textContent = 'Reset the demo';
         bouton.style.cssText = 'background:#fff;border:1px solid #997404;color:#664d03;border-radius:4px;padding:1px 10px;font-size:0.8rem;cursor:pointer;';
         bouton.addEventListener('click', reinitialiser);
         bandeau.append(texte, accueil, bouton);

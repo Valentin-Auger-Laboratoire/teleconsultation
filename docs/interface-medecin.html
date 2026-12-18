@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consultation - Espace Praticien - SantéConnect</title>
+    <title>Consultation - Practitioner Area - SantéConnect</title>
     <script src="demo-api.js"></script>
     <script src="visio-demo.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -62,68 +62,68 @@
 <body>
 
     <div class="top-bar">
-        <h5 class="m-0">SantéConnect - Espace Docteur</h5>
+        <h5 class="m-0">SantéConnect - Doctor Area</h5>
         <div class="d-flex align-items-center gap-3">
-            <span id="status-badge" class="badge bg-secondary">EN ATTENTE</span>
+            <span id="status-badge" class="badge bg-secondary">WAITING</span>
             <span class="small" id="nom-medecin"></span>
-            <a onclick="quitterConsultation()" class="btn-quitter">Quitter Consultation</a>
+            <a onclick="quitterConsultation()" class="btn-quitter">Leave Consultation</a>
         </div>
     </div>
 
     <div class="main-wrapper">
         <div class="left-side">
             <div class="video-container shadow-lg">
-                <div class="patient-label">Patient : <span id="nom-patient"></span></div>
+                <div class="patient-label">Patient: <span id="nom-patient"></span></div>
                 <div id="visio-message" class="visio-message"></div>
                 <video id="grand-flux" autoplay playsinline class="grand-video"></video>
                 <video id="webcam" autoplay playsinline muted class="mini-video shadow"></video>
-                <div id="loading-msg" class="text-muted small">En attente de l'appel patient...</div>
+                <div id="loading-msg" class="text-muted small">Waiting for the patient's call...</div>
             </div>
 
             <div class="visio-controls">
-                <button id="btn-mic" class="btn-control" onclick="toggleMic()">Micro Actif</button>
-                <button id="btn-cam" class="btn-control" onclick="toggleVideo()">Caméra Active</button>
-                <button class="btn-control btn-end" onclick="quitterConsultation()">Terminer Consultation</button>
+                <button id="btn-mic" class="btn-control" onclick="toggleMic()">Mic On</button>
+                <button id="btn-cam" class="btn-control" onclick="toggleVideo()">Camera On</button>
+                <button class="btn-control btn-end" onclick="quitterConsultation()">End Consultation</button>
             </div>
 
             <div class="bottom-tools shadow">
 
                 <div class="tool-section">
-                    <h6>Réception des Documents</h6>
+                    <h6>Received Documents</h6>
                     <div class="patient-info-card border-start border-1 border-secondary bg-light">
-                        <span class="info-label">Fichiers partagés par le patient</span>
-                        <span class="info-value small text-muted">Motif : <span id="motif"></span></span>
+                        <span class="info-label">Files shared by the patient</span>
+                        <span class="info-value small text-muted">Reason: <span id="motif"></span></span>
                         <div id="documents-reception" class="mt-2">
-                            <div class="reception-box"><span class="small text-muted">Aucun document reçu.</span></div>
+                            <div class="reception-box"><span class="small text-muted">No documents received.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="tool-section text-center">
-                    <h6>Actions Rapides</h6>
+                    <h6>Quick Actions</h6>
                     <div class="d-flex flex-column gap-2 px-4">
                         <div class="input-group input-group-sm">
-                            <input type="number" id="montant-input" class="form-control" placeholder="Montant €" value="25" min="1" max="1000" step="0.01">
-                            <button class="btn btn-primary" onclick="envoyerFacture()">Facturer</button>
+                            <input type="number" id="montant-input" class="form-control" placeholder="Amount €" value="25" min="1" max="1000" step="0.01">
+                            <button class="btn btn-primary" onclick="envoyerFacture()">Invoice</button>
                         </div>
-                        <button class="btn btn-danger btn-sm py-2" data-bs-toggle="modal" data-bs-target="#modalOrdo">Rédiger Une Ordonnance</button>
-                        <button class="btn btn-outline-secondary btn-sm py-2" data-bs-toggle="modal" data-bs-target="#modalSuivi">Planifier Suivi</button>
+                        <button class="btn btn-danger btn-sm py-2" data-bs-toggle="modal" data-bs-target="#modalOrdo">Write a Prescription</button>
+                        <button class="btn btn-outline-secondary btn-sm py-2" data-bs-toggle="modal" data-bs-target="#modalSuivi">Schedule Follow-up</button>
                     </div>
                 </div>
 
                 <div class="tool-section">
-                    <h6>Statut Facturation</h6>
+                    <h6>Billing Status</h6>
                     <div class="d-flex flex-column gap-2">
                         <div id="billing-status-card" class="patient-info-card border-start border-1 border-secondary bg-light">
-                            <span class="info-label">État du règlement</span>
-                            <span id="payment-label" class="info-value fw-bold text-muted">En attente d'émission...</span>
+                            <span class="info-label">Payment status</span>
+                            <span id="payment-label" class="info-value fw-bold text-muted">Waiting to be issued...</span>
                         </div>
 
                         <div class="patient-info-card border-start border-1 border-secondary bg-light">
-                            <span class="info-label">Détails de la consultation</span>
+                            <span class="info-label">Consultation details</span>
                             <span class="info-value small">
                                 <span class="d-flex justify-content-between">
-                                    <span>Montant :</span>
+                                    <span>Amount:</span>
                                     <strong id="display-montant">-- €</strong>
                                 </span>
                             </span>
@@ -134,10 +134,10 @@
         </div>
 
         <div class="right-chat">
-            <div class="chat-header"> Discussion Directe avec le patient</div>
+            <div class="chat-header"> Direct Chat with the patient</div>
             <div id="chat-box"></div>
             <div class="chat-input-area">
-                <input type="text" id="msg-input" class="form-control shadow-none" placeholder="Écrire au patient..." maxlength="2000">
+                <input type="text" id="msg-input" class="form-control shadow-none" placeholder="Write to the patient..." maxlength="2000">
                 <button class="btn-ok" onclick="envoyer()">OK</button>
             </div>
         </div>
@@ -147,7 +147,7 @@
       <div class="modal-dialog modal-lg text-dark">
         <div class="modal-content">
           <div class="modal-header border-0">
-            <h5 class="modal-title fw-bold">Rédaction Ordonnance</h5>
+            <h5 class="modal-title fw-bold">Write Prescription</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body bg-light px-4 pb-4">
@@ -155,10 +155,10 @@
                 <form id="form-ordonnance">
                     <div class="d-flex justify-content-between mb-4">
                         <div><strong id="ordo-medecin"></strong><br><small class="text-muted" id="ordo-specialite"></small></div>
-                        <div>Patient : <span id="ordo-patient"></span><br>Date : <span id="ordo-date"></span></div>
+                        <div>Patient: <span id="ordo-patient"></span><br>Date: <span id="ordo-date"></span></div>
                     </div>
-                    <textarea name="contenu" class="form-control border-0 shadow-none mb-3" rows="8" placeholder="Médicaments et posologie..." maxlength="5000" required></textarea>
-                    <div class="text-end"><button type="submit" class="btn btn-success px-4">Envoyer au patient</button></div>
+                    <textarea name="contenu" class="form-control border-0 shadow-none mb-3" rows="8" placeholder="Medication and dosage..." maxlength="5000" required></textarea>
+                    <div class="text-end"><button type="submit" class="btn btn-success px-4">Send to the patient</button></div>
                 </form>
             </div>
           </div>
@@ -171,19 +171,19 @@
       <div class="modal-dialog modal-lg text-dark">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title fw-bold">Aperçu de l'e-mail envoyé au patient</h5>
+            <h5 class="modal-title fw-bold">Preview of the e-mail sent to the patient</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
-            <div class="alert alert-warning small py-2">Mode démo : cet e-mail n'est pas envoyé, il est seulement affiché. L'ordonnance est aussi disponible dans l'espace documents du patient.</div>
-            <p class="small mb-1"><strong>À :</strong> <span id="mail-a"></span></p>
-            <p class="small mb-3"><strong>Objet :</strong> <span id="mail-objet"></span></p>
-            <h4>Votre ordonnance numérique</h4>
-            <p><strong id="mail-medecin"></strong> vous a transmis une ordonnance :</p>
+            <div class="alert alert-warning small py-2">Demo mode: this e-mail is not sent, it is only displayed. The prescription is also available in the patient's documents area.</div>
+            <p class="small mb-1"><strong>To:</strong> <span id="mail-a"></span></p>
+            <p class="small mb-3"><strong>Subject:</strong> <span id="mail-objet"></span></p>
+            <h4>Your digital prescription</h4>
+            <p><strong id="mail-medecin"></strong> has sent you a prescription:</p>
             <div class="apercu-mail" id="mail-contenu"></div>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Fermer</button>
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
           </div>
         </div>
       </div>
@@ -193,19 +193,19 @@
       <div class="modal-dialog text-dark">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title fw-bold">Planifier un nouveau rendez-vous</h5>
+            <h5 class="modal-title fw-bold">Schedule a new appointment</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
-            <p class="text-muted small">Choisissez la date et l'heure de la prochaine consultation de suivi pour ce patient (simulation : rien n'est enregistré).</p>
+            <p class="text-muted small">Choose the date and time of the next follow-up consultation for this patient (simulation: nothing is saved).</p>
             <div class="mb-3">
-                <label class="form-label fw-bold">Date du prochain RDV</label>
+                <label class="form-label fw-bold">Next appointment date</label>
                 <input type="datetime-local" id="date-rdv" class="form-control">
             </div>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
-            <button type="button" class="btn btn-primary" onclick="confirmerRDV()">Enregistrer le rendez-vous</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" onclick="confirmerRDV()">Save the appointment</button>
           </div>
         </div>
       </div>
@@ -226,8 +226,8 @@
             const res = await fetch('get_consultation.php?id=' + encodeURIComponent(idRdv));
             if (res.status === 401 || res.status === 403) { window.location.href = 'index-medecin.html'; return null; }
             const rdv = await res.json();
-            if (!res.ok || rdv.statut !== 'Confirmé') {
-                alert('Consultation introuvable ou non confirmée.');
+            if (!res.ok || rdv.statut !== 'Confirmed') {
+                alert('Consultation not found or not confirmed.');
                 window.location.href = 'dashboard-medecin.html';
                 return null;
             }
@@ -237,7 +237,7 @@
             document.getElementById('ordo-medecin').textContent = rdv.medecin;
             document.getElementById('ordo-specialite').textContent = rdv.medecin_specialite || '';
             document.getElementById('ordo-patient').textContent = rdv.patient;
-            document.getElementById('ordo-date').textContent = new Date().toLocaleDateString('fr-FR');
+            document.getElementById('ordo-date').textContent = new Date().toLocaleDateString('en-GB');
             return { idRdv: rdv.id, peerLocal: rdv.peer_medecin };
         }
 
@@ -262,12 +262,12 @@
                 call.answer(localStream);
                 call.on('stream', (remoteStream) => {
                     document.getElementById('grand-flux').srcObject = remoteStream;
-                    document.getElementById('status-badge').textContent = "EN DIRECT";
+                    document.getElementById('status-badge').textContent = "LIVE";
                     document.getElementById('status-badge').className = "badge bg-danger";
                     document.getElementById('loading-msg').style.display = "none";
                 });
                 call.on('close', () => {
-                    document.getElementById('status-badge').textContent = "APPEL TERMINÉ";
+                    document.getElementById('status-badge').textContent = "CALL ENDED";
                     document.getElementById('status-badge').className = "badge bg-secondary";
                     document.getElementById('loading-msg').style.display = "block";
                 });
@@ -286,7 +286,7 @@
             micActive = !micActive;
             piste.enabled = micActive;
             const btn = document.getElementById('btn-mic');
-            btn.textContent = micActive ? "Micro Actif" : "Micro Coupé";
+            btn.textContent = micActive ? "Mic On" : "Mic Off";
             btn.classList.toggle('btn-off', !micActive);
         }
 
@@ -296,14 +296,14 @@
             camActive = !camActive;
             piste.enabled = camActive;
             const btn = document.getElementById('btn-cam');
-            btn.textContent = camActive ? "Caméra Active" : "Caméra Coupée";
+            btn.textContent = camActive ? "Camera On" : "Camera Off";
             btn.classList.toggle('btn-off', !camActive);
         }
 
         // --- FACTURATION ---
         function envoyerFacture() {
             const montant = document.getElementById('montant-input').value;
-            if(!montant || montant <= 0) return alert("Saisissez un montant valide.");
+            if(!montant || montant <= 0) return alert("Enter a valid amount.");
 
             const fd = new FormData();
             fd.append('id', CONSULTATION.idRdv);
@@ -313,13 +313,13 @@
                 .then(res => res.json())
                 .then(data => {
                     if (data.ok) {
-                        alert("Facture de " + montant + "€ envoyée.");
+                        alert("Invoice of " + montant + "€ sent.");
                         updateBillingUI('sent', montant);
                     } else {
-                        alert(data.erreur === 'deja_payee' ? "Cette consultation est déjà réglée." : "Montant invalide.");
+                        alert(data.erreur === 'deja_payee' ? "This consultation has already been paid." : "Invalid amount.");
                     }
                 })
-                .catch(err => console.error("Erreur envoi facture:", err));
+                .catch(err => console.error("Invoice sending error:", err));
         }
 
         function updateBillingUI(status, montant) {
@@ -329,11 +329,11 @@
 
             if (status === 'sent') {
                 card.className = "patient-info-card border-start border-1 border-danger bg-light";
-                label.textContent = "EN ATTENTE DE PAIEMENT";
+                label.textContent = "AWAITING PAYMENT";
                 label.className = "info-value fw-bold text-danger";
             } else if (status === 'paid') {
                 card.className = "patient-info-card border-start border-1 border-success bg-light";
-                label.textContent = "RÉGLÉ";
+                label.textContent = "PAID";
                 label.className = "info-value fw-bold text-success";
             }
         }
@@ -346,7 +346,7 @@
                         updateBillingUI(data.statut_paiement == 1 ? 'paid' : 'sent', data.montant);
                     }
                 })
-                .catch(err => console.error("Erreur vérification paiement:", err));
+                .catch(err => console.error("Payment check error:", err));
         }
 
         // --- ORDONNANCE : enregistrée pour le patient, l'e-mail est affiché en aperçu ---
@@ -365,7 +365,7 @@
             fetch('sauvegarder_doc.php', { method: 'POST', body: fd })
                 .then(res => res.json())
                 .then(data => {
-                    if (!data.ok) return alert("Erreur lors de l'enregistrement de l'ordonnance.");
+                    if (!data.ok) return alert("Error while saving the prescription.");
                     e.target.reset();
                     const modalOrdo = document.getElementById('modalOrdo');
                     modalOrdo.addEventListener('hidden.bs.modal', () => afficherApercuMail(data.apercu_mail), { once: true });
@@ -375,8 +375,8 @@
 
         function confirmerRDV() {
             const dateVal = document.getElementById('date-rdv').value;
-            if(!dateVal) return alert("Veuillez choisir une date.");
-            alert("Rendez-vous de suivi planifié pour le : " + dateVal);
+            if(!dateVal) return alert("Please choose a date.");
+            alert("Follow-up appointment scheduled for: " + dateVal);
             bootstrap.Modal.getInstance(document.getElementById('modalSuivi')).hide();
         }
 
@@ -391,7 +391,7 @@
                     if (recus.length === 0) {
                         const vide = document.createElement('div');
                         vide.className = 'reception-box';
-                        vide.innerHTML = '<span class="small text-muted">Aucun document reçu.</span>';
+                        vide.innerHTML = '<span class="small text-muted">No documents received.</span>';
                         zone.replaceChildren(vide);
                         return;
                     }
@@ -404,12 +404,12 @@
                         const lien = document.createElement('a');
                         lien.className = 'btn btn-sm btn-outline-primary btn-download';
                         lien.href = 'telecharger_doc.php?id=' + encodeURIComponent(d.id);
-                        lien.textContent = 'Télécharger';
+                        lien.textContent = 'Download';
                         ligne.append(libelle, lien);
                         return ligne;
                     }));
                 })
-                .catch(err => console.error("Erreur documents :", err));
+                .catch(err => console.error("Documents error:", err));
         }
 
         // --- CHAT : messages affichés avec textContent ---
@@ -443,17 +443,17 @@
                     }));
                     box.scrollTop = box.scrollHeight;
                 })
-                .catch(err => console.error("Erreur chat :", err));
+                .catch(err => console.error("Chat error:", err));
         }
 
         // --- SORTIE DE CONSULTATION : chat effacé, rendez-vous terminé (la facture est conservée) ---
         function quitterConsultation() {
-            if(confirm("Terminer la consultation ? Le chat sera effacé.")) {
+            if(confirm("End the consultation? The chat will be deleted.")) {
                 const fd = new FormData();
                 fd.append('id', CONSULTATION.idRdv);
                 fetch('effacer_messages.php', { method: 'POST', body: fd })
                     .then(() => { window.location.href = "dashboard-medecin.html"; })
-                    .catch(err => console.error("Erreur fin de consultation :", err));
+                    .catch(err => console.error("End of consultation error:", err));
             }
         }
 
@@ -463,7 +463,7 @@
             await startWebcam();
             // Le pair n'est créé qu'une fois le flux local prêt : l'appel du patient peut alors être décroché tout de suite
             if (typeof Peer === 'undefined') {
-                afficherMessageVisio(zoneMessage, "Impossible de charger PeerJS : la visio est indisponible, le chat et la facture fonctionnent.", 'danger');
+                afficherMessageVisio(zoneMessage, "Could not load PeerJS: video is unavailable, chat and invoice still work.", 'danger');
             } else {
                 creerPeer(0);
             }

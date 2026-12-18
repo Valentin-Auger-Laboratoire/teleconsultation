@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SantéConnect - Créer un compte</title>
+    <title>SantéConnect - Create an account</title>
     <script src="demo-api.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -13,32 +13,32 @@
 <div class="container mt-5" style="max-width: 500px;">
     <div class="card shadow border-0">
         <div class="card-body p-4">
-            <h3 class="text-center mb-4">Inscription Patient</h3>
+            <h3 class="text-center mb-4">Patient Sign-up</h3>
             
             <form action="register-patient.php" method="POST">
                 <div class="row">
                     <div class="col-6 mb-3">
-                        <label class="form-label">Prénom</label>
-                        <input type="text" name="prenom" class="form-control" placeholder="Prénom" required>
+                        <label class="form-label">First name</label>
+                        <input type="text" name="prenom" class="form-control" placeholder="First name" required>
                     </div>
                     <div class="col-6 mb-3">
-                        <label class="form-label">Nom</label>
-                        <input type="text" name="nom" class="form-control" placeholder="Nom" required>
+                        <label class="form-label">Last name</label>
+                        <input type="text" name="nom" class="form-control" placeholder="Last name" required>
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Adresse Email</label>
-                    <input type="email" name="email" class="form-control" placeholder="nom@exemple.com" required>
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Mot de passe</label>
+                    <label class="form-label">Password</label>
                     <input type="password" name="password" class="form-control" minlength="8" required>
-                    <div class="form-text">8 caractères minimum.</div>
+                    <div class="form-text">8 characters minimum.</div>
                 </div>
-                <button type="submit" class="btn btn-primary w-100">Créer mon compte</button>
+                <button type="submit" class="btn btn-primary w-100">Create my account</button>
             </form>
             <hr>
-            <p class="text-center small">Déjà inscrit ? <a href="connexion-patient.html">Se connecter</a></p>
+            <p class="text-center small">Already registered? <a href="connexion-patient.html">Log in</a></p>
         </div>
     </div>
 </div>

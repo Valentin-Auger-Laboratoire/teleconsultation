@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SantéConnect - Mon Espace Santé</title>
+    <title>SantéConnect - My Health Area</title>
     <script src="demo-api.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -20,8 +20,8 @@
     <div class="container">
         <a class="navbar-brand fw-bold" href="#">SantéConnect</a>
         <div class="navbar-nav ms-auto align-items-center">
-            <span class="navbar-text me-3 text-white">Bienvenue<strong id="nomUtilisateur"></strong></span>
-            <a class="btn btn-outline-light btn-sm" href="logout.php">Déconnexion</a>
+            <span class="navbar-text me-3 text-white">Welcome<strong id="nomUtilisateur"></strong></span>
+            <a class="btn btn-outline-light btn-sm" href="logout.php">Log out</a>
         </div>
     </div>
 </nav>
@@ -31,19 +31,19 @@
         <div class="col-md-4">
             <div class="card mb-4 shadow-sm border-0">
                 <div class="card-body text-center">
-                    <h5 class="card-title">Prochaine Consultation</h5>
-                    <p class="card-text text-primary fs-5"><strong id="prochaineConsultation">Aucune consultation confirmée</strong></p>
-                    <a href="#" id="lienConsultation" class="btn btn-success w-100 py-2 fw-bold d-none">Rejoindre l'appel</a>
+                    <h5 class="card-title">Next Consultation</h5>
+                    <p class="card-text text-primary fs-5"><strong id="prochaineConsultation">No confirmed consultation</strong></p>
+                    <a href="#" id="lienConsultation" class="btn btn-success w-100 py-2 fw-bold d-none">Join the call</a>
                 </div>
             </div>
 
             <div class="list-group shadow-sm border-0 card-menu-colle small">
-                <a href="#" class="list-group-item list-group-item-action active">Mon Profil</a>
-                <a href="paiement.html" class="list-group-item list-group-item-action"><i class="bi bi-credit-card me-2"></i>Mes Factures & Paiement</a>
+                <a href="#" class="list-group-item list-group-item-action active">My Profile</a>
+                <a href="paiement.html" class="list-group-item list-group-item-action"><i class="bi bi-credit-card me-2"></i>My Invoices & Payment</a>
             </div>
 
             <div class="card shadow-sm border-0 mb-4 card-rdv-colle">
-                <div class="card-header bg-white py-2"><h6 class="mb-0 small fw-bold">Mes rendez-vous</h6></div>
+                <div class="card-header bg-white py-2"><h6 class="mb-0 small fw-bold">My appointments</h6></div>
                 <div class="card-body p-0">
                     <table class="table table-sm table-hover mb-0" style="font-size: 0.8rem;">
                         <tbody id="corpsTableauRDV">
@@ -57,28 +57,28 @@
         <div class="col-md-8">
             <div class="card shadow-sm border-0 mb-4">
                 <div class="card-header bg-white py-3">
-                    <h5 class="mb-0 text-primary fw-bold">Prendre un nouveau rendez-vous</h5>
+                    <h5 class="mb-0 text-primary fw-bold">Book a new appointment</h5>
                 </div>
                 <div class="card-body">
                     <form id="formRDV" class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label small">Médecin</label>
+                            <label class="form-label small">Doctor</label>
                             <select class="form-select" id="selectionMedecin" onchange="chargerCreneaux()">
-                                <option value="">Chargement des médecins...</option>
+                                <option value="">Loading doctors...</option>
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small">Créneau disponible</label>
+                            <label class="form-label small">Available slot</label>
                             <select class="form-select" id="selectionCreneau">
-                                <option value="">Choisissez un médecin</option>
+                                <option value="">Choose a doctor</option>
                             </select>
                         </div>
                         <div class="col-12">
-                            <label class="form-label small">Motif (Symptômes)</label>
-                            <textarea class="form-control" id="selectionMotif" rows="2" maxlength="500" placeholder="Expliquez brièvement votre besoin..."></textarea>
+                            <label class="form-label small">Reason (Symptoms)</label>
+                            <textarea class="form-control" id="selectionMotif" rows="2" maxlength="500" placeholder="Briefly describe your need..."></textarea>
                         </div>
                         <div class="col-12 text-end">
-                            <button type="button" class="btn btn-primary px-4 fw-bold" onclick="reserverRDV()">Réserver</button>
+                            <button type="button" class="btn btn-primary px-4 fw-bold" onclick="reserverRDV()">Book</button>
                         </div>
                     </form>
                 </div>
@@ -86,14 +86,14 @@
 
             <div class="card shadow-sm border-0">
                 <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0 fw-bold">Espace Documents</h5>
+                    <h5 class="mb-0 fw-bold">Documents</h5>
                     <button class="btn btn-sm btn-outline-primary" onclick="document.getElementById('uploadInput').click()">
-                        <i class="bi bi-upload me-1"></i> Transférer un fichier
+                        <i class="bi bi-upload me-1"></i> Upload a file
                     </button>
                     <input type="file" id="uploadInput" style="display:none" accept=".pdf,.jpg,.jpeg,.png" onchange="transfererFichier(this)">
                 </div>
                 <div class="card-body" id="listeDocuments">
-                    <div class="text-center text-muted py-3">Mise à jour des documents...</div>
+                    <div class="text-center text-muted py-3">Updating documents...</div>
                 </div>
             </div>
         </div>
@@ -105,7 +105,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title fw-bold" id="titreDocument"></h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body" id="contenuDocument"></div>
     </div>
@@ -125,7 +125,7 @@ function el(tag, classe, texte) {
 function lireJson(reponse) {
     if (reponse.status === 401 || reponse.status === 403) {
         window.location.href = 'index.html';
-        throw new Error('non connecté');
+        throw new Error('not logged in');
     }
     return reponse.json();
 }
@@ -144,7 +144,7 @@ function chargerMedecins() {
             option.value = m.id;
             return option;
         }));
-        if (medecins.length === 0) select.replaceChildren(el('option', '', 'Aucun médecin disponible'));
+        if (medecins.length === 0) select.replaceChildren(el('option', '', 'No doctor available'));
         chargerCreneaux();
     }).catch(() => {});
 }
@@ -160,7 +160,7 @@ function chargerCreneaux() {
     .then(lireJson)
     .then(data => {
         if (!data || data.length === 0) {
-            const vide = el('option', '', 'Aucun créneau disponible');
+            const vide = el('option', '', 'No slot available');
             vide.value = '';
             select.replaceChildren(vide);
             return;
@@ -172,14 +172,14 @@ function chargerCreneaux() {
         }));
     })
     .catch(() => {
-        select.replaceChildren(el('option', '', 'Erreur de chargement'));
+        select.replaceChildren(el('option', '', 'Loading error'));
     });
 }
 
 // RÉSERVER UN RENDEZ-VOUS
 function reserverRDV() {
     const creneauId = document.getElementById('selectionCreneau').value;
-    if (!creneauId) { alert("Choisissez un créneau disponible."); return; }
+    if (!creneauId) { alert("Choose an available slot."); return; }
 
     const formData = new FormData();
     formData.append('id_creneau', creneauId);
@@ -189,12 +189,12 @@ function reserverRDV() {
     .then(lireJson)
     .then(data => {
         if (data.ok) {
-            alert("Rendez-vous envoyé ! En attente de confirmation du médecin.");
+            alert("Appointment sent! Waiting for the doctor's confirmation.");
             document.getElementById('selectionMotif').value = '';
             chargerRDV();
             chargerCreneaux();
         } else {
-            alert(data.erreur === 'creneau_indisponible' ? "Ce créneau vient d'être réservé, choisissez-en un autre." : "Erreur lors de la réservation.");
+            alert(data.erreur === 'creneau_indisponible' ? "This slot has just been booked, choose another one." : "Error while booking.");
             chargerCreneaux();
         }
     });
@@ -206,7 +206,7 @@ function chargerRDV() {
         const corps = document.getElementById('corpsTableauRDV');
         if (data.length === 0) {
             const ligne = el('tr');
-            ligne.appendChild(el('td', 'p-3 text-center', 'Aucun rendez-vous.'));
+            ligne.appendChild(el('td', 'p-3 text-center', 'No appointments.'));
             corps.replaceChildren(ligne);
         } else {
             corps.replaceChildren(...data.map(rdv => {
@@ -215,15 +215,15 @@ function chargerRDV() {
                 infos.append(el('strong', '', rdv.date_rdv), el('br'), el('span', 'text-muted', rdv.medecin));
 
                 const actions = el('td', 'text-end p-2');
-                const badges = { 'Confirmé': 'bg-success', 'Terminé': 'bg-secondary' };
+                const badges = { 'Confirmed': 'bg-success', 'Ended': 'bg-secondary' };
                 actions.appendChild(el('span', 'badge ' + (badges[rdv.statut] || 'bg-warning text-dark'), rdv.statut));
-                if (rdv.statut === 'Confirmé') {
-                    const lien = el('a', 'btn btn-sm btn-success py-0 ms-1', 'Rejoindre');
+                if (rdv.statut === 'Confirmed') {
+                    const lien = el('a', 'btn btn-sm btn-success py-0 ms-1', 'Join');
                     lien.href = 'consultation.html?id=' + encodeURIComponent(rdv.id);
                     actions.appendChild(lien);
                 }
                 if (rdv.montant > 0 && rdv.statut_paiement == 0) {
-                    const payer = el('a', 'btn btn-sm btn-outline-success py-0 ms-1', 'Payer');
+                    const payer = el('a', 'btn btn-sm btn-outline-success py-0 ms-1', 'Pay');
                     payer.href = 'paiement.html?id=' + encodeURIComponent(rdv.id);
                     actions.appendChild(payer);
                 }
@@ -233,11 +233,11 @@ function chargerRDV() {
         }
 
         // Prochaine consultation confirmée
-        const prochaine = data.find(r => r.statut === 'Confirmé');
+        const prochaine = data.find(r => r.statut === 'Confirmed');
         const lien = document.getElementById('lienConsultation');
         document.getElementById('prochaineConsultation').textContent = prochaine
             ? prochaine.date_rdv + ' – ' + prochaine.medecin
-            : 'Aucune consultation confirmée';
+            : 'No confirmed consultation';
         lien.classList.toggle('d-none', !prochaine);
         if (prochaine) lien.href = 'consultation.html?id=' + encodeURIComponent(prochaine.id);
     }).catch(() => {});
@@ -248,14 +248,14 @@ function transfererFichier(input) {
     if (input.files.length === 0) return;
     const formData = new FormData();
     formData.append('fichier', input.files[0]);
-    formData.append('type', 'Autre fichier');
+    formData.append('type', 'Other file');
     fetch('upload_doc.php', { method: 'POST', body: formData })
     .then(lireJson)
     .then(data => {
-        alert(data.ok ? "Fichier transféré avec succès." : ({
-            type_non_autorise: "Seuls les fichiers PDF, JPG et PNG sont acceptés.",
-            fichier_trop_lourd: "Le fichier dépasse 5 Mo."
-        }[data.erreur] || "Erreur lors de l'envoi."));
+        alert(data.ok ? "File uploaded successfully." : ({
+            type_non_autorise: "Only PDF, JPG and PNG files are accepted.",
+            fichier_trop_lourd: "The file exceeds 5 MB."
+        }[data.erreur] || "Error while sending."));
         input.value = '';
         chargerDocuments();
     });
@@ -272,7 +272,7 @@ function chargerDocuments() {
     fetch('get_documents.php').then(lireJson).then(data => {
         const zone = document.getElementById('listeDocuments');
         if (!data || data.length === 0) {
-            zone.replaceChildren(el('div', 'text-center text-muted py-3 small', 'Aucun document.'));
+            zone.replaceChildren(el('div', 'text-center text-muted py-3 small', 'No documents.'));
             return;
         }
         const liste = el('div', 'list-group list-group-flush');
@@ -283,10 +283,10 @@ function chargerDocuments() {
                 document.createTextNode(doc.type_doc + (doc.nom_original ? ' – ' + doc.nom_original : '') + ' (' + doc.date_creation + ')'));
             let action;
             if (doc.a_fichier) {
-                action = el('a', 'btn btn-sm btn-link text-decoration-none', 'Télécharger');
+                action = el('a', 'btn btn-sm btn-link text-decoration-none', 'Download');
                 action.href = 'telecharger_doc.php?id=' + encodeURIComponent(doc.id);
             } else {
-                action = el('button', 'btn btn-sm btn-link text-decoration-none', 'Voir');
+                action = el('button', 'btn btn-sm btn-link text-decoration-none', 'View');
                 action.addEventListener('click', () => afficherDocument(doc));
             }
             ligne.append(libelle, action);

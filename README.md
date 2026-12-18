@@ -4,7 +4,7 @@
 
 **▶ Live demo (no server): https://valentin-auger-laboratoire.github.io/teleconsultation/**
 
-SantéConnect is a PHP/MySQL telemedicine web app. A patient books one of the time slots a doctor has published, then both meet by video and chat. The doctor writes a prescription and issues an invoice, which the patient pays (simulated payment). The user interface is in French.
+SantéConnect is a PHP/MySQL telemedicine web app. A patient books one of the time slots a doctor has published, then both meet by video and chat. The doctor writes a prescription and issues an invoice, which the patient pays (simulated payment). The live demo is in English; the interface of the full PHP application is in French.
 
 ## Features
 
@@ -21,12 +21,12 @@ SantéConnect is a PHP/MySQL telemedicine web app. A patient books one of the ti
 
 A static version is published on GitHub Pages from the `docs/` folder: **https://valentin-auger-laboratoire.github.io/teleconsultation/**. The regular PHP application is unchanged.
 
-- On the home page, **Entrer comme patient (démo)** or **Entrer comme médecin (démo)** logs you straight into a fictitious account. Open a second tab with the other role to see the chat, the invoice and the video call live.
+- On the home page, **Enter as patient (demo)** or **Enter as doctor (demo)** logs you straight into a fictitious account. Open a second tab with the other role to see the chat, the invoice and the video call live.
 - `docs/` holds a copy of the front-end pages (HTML, CSS, JS) plus `demo-api.js`, which replaces every call to the PHP scripts with simulated responses. Fictitious data (doctors, slots, appointments, messages, invoices, documents) lives in the browser's `localStorage`; the logged-in user is per tab (`sessionStorage`). **No PHP file, configuration or secret** is in `docs/`.
 - Tabs stay in sync through the `storage` event: confirmed appointments, chat messages, the invoice and the payment status show up instantly in the other tab.
 - Video uses PeerJS and its public cloud server, with random IDs shared between tabs through `localStorage`. If the camera is denied or missing, a clear message is shown and the call still connects (you see the other participant if they have a camera).
 - The prescription e-mail is shown in a preview window (nothing is sent), sign-up skips e-mail verification and payment stays simulated (no card fields).
-- Every page shows a "Mode démo – données fictives, aucun serveur, rien n'est envoyé" banner with a **Réinitialiser la démo** (reset) button that clears the demo data.
+- Every page shows a "Demo mode – fictitious data, no server, nothing is sent" banner with a **Reset the demo** button that clears the demo data.
 - Uploaded files over 1 MB are accepted, but only their name is kept (`localStorage` is limited to a few MB).
 
 To publish it: *Settings → Pages → Deploy from a branch*, branch `main`, folder `/docs`. To try it locally, serve `docs/` with any static server (e.g. `python -m http.server`) and open `http://localhost:8000/`.

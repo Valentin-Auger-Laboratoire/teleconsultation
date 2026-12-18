@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -48,10 +48,10 @@
 </head>
 <body>
     <div class="top-bar">
-        <h5 class="m-0">SantéConnect - Espace Patient</h5>
+        <h5 class="m-0">SantéConnect - Patient Area</h5>
         <div class="d-flex align-items-center gap-3">
-            <span id="status-visio" class="badge bg-danger">EN ATTENTE</span>
-            <button onclick="quitterConsultation()" class="btn-quitter">Quitter la Consultation</button>
+            <span id="status-visio" class="badge bg-danger">WAITING</span>
+            <button onclick="quitterConsultation()" class="btn-quitter">Leave the Consultation</button>
         </div>
     </div>
     <div class="main-wrapper">
@@ -61,54 +61,54 @@
                 <div id="visio-message" class="visio-message"></div>
                 <video id="grand-flux" autoplay playsinline class="grand-video"></video>
                 <video id="webcam" autoplay playsinline muted class="mini-video shadow"></video>
-                <div id="loading-text" class="text-muted small">Connexion sécurisée...</div>
+                <div id="loading-text" class="text-muted small">Secure connection...</div>
             </div>
             <div class="visio-controls">
-                <button id="btn-mic" class="btn-control" onclick="toggleMic()">Micro Actif</button>
-                <button id="btn-cam" class="btn-control" onclick="toggleVideo()">Caméra Active</button>
-                <button id="btn-appel" class="btn-control btn-end">Lancer l'appel</button>
+                <button id="btn-mic" class="btn-control" onclick="toggleMic()">Mic On</button>
+                <button id="btn-cam" class="btn-control" onclick="toggleVideo()">Camera On</button>
+                <button id="btn-appel" class="btn-control btn-end">Start the call</button>
             </div>
             <div class="bottom-tools shadow">
                 <div class="tool-section">
-                    <h6>Envoyer au médecin <small class="text-muted fw-normal">(PDF, JPG ou PNG, 5 Mo max.)</small></h6>
+                    <h6>Send to the doctor <small class="text-muted fw-normal">(PDF, JPG or PNG, 5 MB max.)</small></h6>
                     <div class="doc-row">
-                        <div class="doc-label">Dernière Ordonnance</div>
+                        <div class="doc-label">Latest Prescription</div>
                         <div class="doc-input-wrapper"><input type="file" class="form-control form-control-sm" id="input-ord" accept=".pdf,.jpg,.jpeg,.png"></div>
-                        <button class="btn-transfert" onclick="envoyerDocument('Ordonnance', 'input-ord')">Transférer</button>
+                        <button class="btn-transfert" onclick="envoyerDocument('Prescription', 'input-ord')">Upload</button>
                     </div>
                     <div class="doc-row">
-                        <div class="doc-label">Dernier Bilan Sanguin</div>
+                        <div class="doc-label">Latest Blood Test</div>
                         <div class="doc-input-wrapper"><input type="file" class="form-control form-control-sm" id="input-bilan" accept=".pdf,.jpg,.jpeg,.png"></div>
-                        <button class="btn-transfert" onclick="envoyerDocument('Bilan Sanguin', 'input-bilan')">Transférer</button>
+                        <button class="btn-transfert" onclick="envoyerDocument('Blood Test', 'input-bilan')">Upload</button>
                     </div>
                     <div class="doc-row">
-                        <div class="doc-label">Autre fichier</div>
+                        <div class="doc-label">Other file</div>
                         <div class="doc-input-wrapper"><input type="file" class="form-control form-control-sm" id="input-autre" accept=".pdf,.jpg,.jpeg,.png"></div>
-                        <button class="btn-transfert" onclick="envoyerDocument('Autre fichier', 'input-autre')">Transférer</button>
+                        <button class="btn-transfert" onclick="envoyerDocument('Other file', 'input-autre')">Upload</button>
                     </div>
                 </div>
                 <div class="tool-section">
-                    <h6>Statut Facturation</h6>
+                    <h6>Billing Status</h6>
                     <div id="payment-zone">
                         <div id="wait-doc">
-                            <div class="text-muted small">En attente de la facture...</div>
+                            <div class="text-muted small">Waiting for the invoice...</div>
                         </div>
                         <div id="facture-recue" style="display:none;">
                             <h3 class="mb-1"><span id="montant-final">0</span>€</h3>
                             <p id="statut-paiement-texte" class="small fw-bold mb-2"></p>
-                            <a href="#" id="btn-payer" class="btn btn-success btn-sm w-100 fw-bold">PAYER MAINTENANT</a>
-                            <p id="texte-regle" style="display:none;" class="fw-bold text-success mt-2">RÉGLÉ</p>
-                            <p class="text-muted small mb-0">Merci pour votre paiement !</p>
+                            <a href="#" id="btn-payer" class="btn btn-success btn-sm w-100 fw-bold">PAY NOW</a>
+                            <p id="texte-regle" style="display:none;" class="fw-bold text-success mt-2">PAID</p>
+                            <p class="text-muted small mb-0">Thank you for your payment!</p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="right-chat">
-            <div class="chat-header">Discussion Directe avec le Docteur</div>
+            <div class="chat-header">Direct Chat with the Doctor</div>
             <div id="chat-box"></div>
             <div class="chat-input-area">
-                <input type="text" id="msg-input" class="form-control shadow-none" placeholder="Écrire..." maxlength="2000">
+                <input type="text" id="msg-input" class="form-control shadow-none" placeholder="Write..." maxlength="2000">
                 <button class="btn-ok" onclick="envoyer()">OK</button>
             </div>
         </div>
@@ -128,8 +128,8 @@
             const res = await fetch('get_consultation.php?id=' + encodeURIComponent(idRdv));
             if (res.status === 401 || res.status === 403) { window.location.href = 'index.html'; return null; }
             const rdv = await res.json();
-            if (!res.ok || rdv.statut !== 'Confirmé') {
-                alert('Consultation introuvable ou pas encore confirmée par le médecin.');
+            if (!res.ok || rdv.statut !== 'Confirmed') {
+                alert('Consultation not found or not yet confirmed by the doctor.');
                 window.location.href = 'dashboard.html';
                 return null;
             }
@@ -146,7 +146,7 @@
             });
             peer.on('open', () => {
                 if (zoneMessage.classList.contains('visio-danger')) zoneMessage.style.display = 'none';
-                document.getElementById('loading-text').textContent = "Prêt : cliquez sur « Lancer l'appel ».";
+                document.getElementById('loading-text').textContent = "Ready: click “Start the call”.";
             });
             peer.on('error', (err) => {
                 console.error('PeerJS :', err);
@@ -170,7 +170,7 @@
             micActive = !micActive;
             piste.enabled = micActive;
             const btn = document.getElementById('btn-mic');
-            btn.textContent = micActive ? "Micro Actif" : "Micro Coupé";
+            btn.textContent = micActive ? "Mic On" : "Mic Off";
             btn.classList.toggle('btn-off', !micActive);
         }
 
@@ -180,31 +180,31 @@
             camActive = !camActive;
             piste.enabled = camActive;
             const btn = document.getElementById('btn-cam');
-            btn.textContent = camActive ? "Caméra Active" : "Caméra Coupée";
+            btn.textContent = camActive ? "Camera On" : "Camera Off";
             btn.classList.toggle('btn-off', !camActive);
         }
 
         document.getElementById('btn-appel').addEventListener('click', () => {
-            if (!peer || !peer.open) return alert("Connexion au serveur de visio en cours, réessayez dans un instant.");
-            if (!localStream) return alert("Caméra non prête, réessayez dans un instant.");
-            document.getElementById('loading-text').textContent = "Appel du médecin...";
+            if (!peer || !peer.open) return alert("Connecting to the video server, try again in a moment.");
+            if (!localStream) return alert("Camera not ready, try again in a moment.");
+            document.getElementById('loading-text').textContent = "Calling the doctor...";
             const call = peer.call(CONSULTATION.peerDistant, localStream);
             if (!call) return;
             call.on('stream', (remoteStream) => {
                 document.getElementById('grand-flux').srcObject = remoteStream;
-                document.getElementById('status-visio').textContent = "EN DIRECT";
+                document.getElementById('status-visio').textContent = "LIVE";
                 document.getElementById('status-visio').className = "badge bg-success";
                 document.getElementById('loading-text').style.display = "none";
                 if (!zoneMessage.classList.contains('visio-warning')) zoneMessage.style.display = 'none';
             });
             call.on('close', () => {
-                document.getElementById('status-visio').textContent = "APPEL TERMINÉ";
+                document.getElementById('status-visio').textContent = "CALL ENDED";
                 document.getElementById('status-visio').className = "badge bg-secondary";
             });
         });
 
         function quitterConsultation() {
-            if(confirm("Quitter la consultation ?")) {
+            if(confirm("Leave the consultation?")) {
                 window.location.href = "dashboard.html";
             }
         }
@@ -240,7 +240,7 @@
                     }));
                     box.scrollTop = box.scrollHeight;
                 })
-                .catch(err => console.error("Erreur chat :", err));
+                .catch(err => console.error("Chat error:", err));
         }
 
         function verifierFacture() {
@@ -265,7 +265,7 @@
                             btnPayer.style.display = 'block';
                             texteRegle.style.display = 'none';
                             statutTexte.style.display = 'block';
-                            statutTexte.textContent = "PAIEMENT REQUIS";
+                            statutTexte.textContent = "PAYMENT REQUIRED";
                             statutTexte.className = "small text-danger fw-bold mb-2";
                         }
                     } else {
@@ -273,16 +273,16 @@
                         document.getElementById('facture-recue').style.display = 'none';
                     }
                 })
-                .catch(err => console.error("Erreur check facture:", err));
+                .catch(err => console.error("Invoice check error:", err));
         }
 
         // Fin de consultation par le médecin (dans l'autre onglet)
         let consultationTerminee = false;
         function verifierFinConsultation() {
             fetch('get_status.php?id=' + CONSULTATION.idRdv).then(r => r.json()).then(data => {
-                if (data.statut === 'Terminé' && !consultationTerminee) {
+                if (data.statut === 'Ended' && !consultationTerminee) {
                     consultationTerminee = true;
-                    alert("Le médecin a terminé la consultation.");
+                    alert("The doctor has ended the consultation.");
                     window.location.href = 'dashboard.html';
                 }
             });
@@ -291,7 +291,7 @@
         // --- ENVOI DE DOCUMENTS AU MÉDECIN ---
         function envoyerDocument(nom, id) {
             const input = document.getElementById(id);
-            if (!input.files.length) return alert("Choisissez d'abord un fichier.");
+            if (!input.files.length) return alert("Choose a file first.");
             const fd = new FormData();
             fd.append('fichier', input.files[0]);
             fd.append('type', nom);
@@ -300,14 +300,14 @@
                 .then(res => res.json())
                 .then(data => {
                     if (data.ok) {
-                        alert(nom + " envoyé !");
+                        alert(nom + " sent!");
                         input.value = '';
                     } else {
-                        alert("Envoi refusé : " + ({
-                            type_non_autorise: "seuls les fichiers PDF, JPG et PNG sont acceptés.",
-                            fichier_trop_lourd: "le fichier dépasse 5 Mo.",
-                            stockage_plein: "l'espace de stockage de la démo est plein (réinitialisez la démo)."
-                        }[data.erreur] || "erreur lors de l'envoi."));
+                        alert("Upload refused: " + ({
+                            type_non_autorise: "only PDF, JPG and PNG files are accepted.",
+                            fichier_trop_lourd: "the file exceeds 5 MB.",
+                            stockage_plein: "the demo storage is full (reset the demo)."
+                        }[data.erreur] || "error while sending."));
                     }
                 });
         }
@@ -316,10 +316,10 @@
             CONSULTATION = await chargerConsultation();
             if (!CONSULTATION) return;
             if (new URLSearchParams(location.search).get('paiement') === 'success') {
-                alert("Paiement simulé enregistré. Relancez l'appel si besoin.");
+                alert("Simulated payment recorded. Restart the call if needed.");
             }
             if (typeof Peer === 'undefined') {
-                afficherMessageVisio(zoneMessage, "Impossible de charger PeerJS : la visio est indisponible, le chat et la facture fonctionnent.", 'danger');
+                afficherMessageVisio(zoneMessage, "Could not load PeerJS: video is unavailable, chat and invoice still work.", 'danger');
             } else {
                 creerPeer(0);
             }

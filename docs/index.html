@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SantéConnect - Démo</title>
-    <meta name="description" content="SantéConnect : plateforme de téléconsultation patient / médecin, en mode démo.">
+    <title>SantéConnect - Demo</title>
+    <meta name="description" content="SantéConnect: patient / doctor telemedicine platform, in demo mode.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://valentin-auger-laboratoire.github.io/teleconsultation/">
-    <meta property="og:title" content="SantéConnect — démo">
-    <meta property="og:description" content="SantéConnect : plateforme de téléconsultation patient / médecin, en mode démo.">
+    <meta property="og:title" content="SantéConnect — demo">
+    <meta property="og:description" content="SantéConnect: patient / doctor telemedicine platform, in demo mode.">
     <meta property="og:image" content="https://valentin-auger-laboratoire.github.io/portfolio/assets/projets/teleconsultation.jpg">
     <meta property="og:image:width" content="960">
     <meta property="og:image:height" content="600">
@@ -28,45 +28,45 @@
     <div class="card shadow border-0">
         <div class="card-body p-4">
             <h1 class="h3 text-center mb-1">SantéConnect</h1>
-            <p class="text-center text-muted mb-4">Démo de téléconsultation : rendez-vous, visio, chat, ordonnance et facture</p>
+            <p class="text-center text-muted mb-4">Telemedicine demo: appointments, video call, chat, prescription and invoice</p>
 
             <div class="d-grid gap-3 mb-4">
                 <button type="button" class="btn btn-primary btn-lg" onclick="DemoAPI.entrerComme('patient')">
-                    <i class="bi bi-person me-2"></i>Entrer comme patient (démo)
+                    <i class="bi bi-person me-2"></i>Enter as patient (demo)
                 </button>
                 <button type="button" class="btn btn-success btn-lg" onclick="DemoAPI.entrerComme('medecin')">
-                    <i class="bi bi-heart-pulse me-2"></i>Entrer comme médecin (démo)
+                    <i class="bi bi-heart-pulse me-2"></i>Enter as doctor (demo)
                 </button>
             </div>
 
             <div class="alert alert-info small mb-4">
                 <i class="bi bi-window-split me-1"></i>
-                <strong>Ouvrez un 2e onglet avec l'autre rôle pour voir le chat, la facture et la visio en direct.</strong>
+                <strong>Open a 2nd tab with the other role to see the chat, the invoice and the video call live.</strong>
             </div>
 
-            <h2 class="h6 fw-bold">Parcours conseillé</h2>
+            <h2 class="h6 fw-bold">Suggested walkthrough</h2>
             <ol class="small mb-4">
-                <li>Patient (Lucas Bernard) : réservez un créneau avec le Dr. Claire Martin.</li>
-                <li>Médecin (Dr. Claire Martin), dans l'autre onglet : cliquez sur <strong>Valider</strong>, puis sur <strong>Lancer la Visio</strong>.</li>
-                <li>Patient : cliquez sur <strong>Rejoindre</strong>, puis sur <strong>Lancer l'appel</strong>.</li>
-                <li>Échangez par chat, facturez, rédigez une ordonnance (son e-mail s'affiche en aperçu), puis payez (paiement simulé, aucun champ carte).</li>
+                <li>Patient (Lucas Bernard): book a slot with Dr. Claire Martin.</li>
+                <li>Doctor (Dr. Claire Martin), in the other tab: click <strong>Confirm</strong>, then <strong>Start Video Call</strong>.</li>
+                <li>Patient: click <strong>Join</strong>, then <strong>Start the call</strong>.</li>
+                <li>Chat, send an invoice, write a prescription (its e-mail is shown as a preview), then pay (simulated payment, no card fields).</li>
             </ol>
 
             <p class="small text-muted mb-1">
-                Les données fictives restent dans ce navigateur (localStorage) ; rien n'est envoyé à un serveur.
-                Seule la visio passe par le serveur public PeerJS pour mettre les deux onglets en relation (flux vidéo en pair-à-pair).
+                The fictitious data stays in this browser (localStorage); nothing is sent to a server.
+                Only the video call goes through the public PeerJS server to connect the two tabs (peer-to-peer video stream).
             </p>
             <p class="small text-muted mb-0">
-                Formulaires classiques : <a href="connexion-patient.html">connexion patient</a> (<code>patient.demo@exemple.com</code> / <code>Patient-Demo-2026</code>),
-                <a href="index-medecin.html">connexion médecin</a> (<code>medecin.demo@exemple.com</code> / <code>Medecin-Demo-2026</code>)
-                ou <a href="inscription.html">inscription</a> (sans vérification par e-mail en démo).
+                Regular forms: <a href="connexion-patient.html">patient login</a> (<code>patient.demo@exemple.com</code> / <code>Patient-Demo-2026</code>),
+                <a href="index-medecin.html">doctor login</a> (<code>medecin.demo@exemple.com</code> / <code>Medecin-Demo-2026</code>)
+                or <a href="inscription.html">sign-up</a> (no e-mail verification in the demo).
             </p>
         </div>
     </div>
 
     <p class="text-center mt-4 text-muted small">
-        Prototype pédagogique – non conforme HDS, ne pas utiliser avec de vraies données de santé<br>
-        <a href="https://github.com/Valentin-Auger-Laboratoire/teleconsultation" class="text-muted">Code source sur GitHub</a>
+        Educational prototype – not HDS-compliant, do not use with real health data<br>
+        <a href="https://github.com/Valentin-Auger-Laboratoire/teleconsultation" class="text-muted">Source code on GitHub</a>
     </p>
 </div>
 
